@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio Alura - Modal com Overlay</title>
+    <!-- Tailwind CSS para um design moderno e rápido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos adicionais para transições suaves */
+        .transicao-suave {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between font-sans">
+
+    <!-- CABEÇALHO DA PÁGINA DE TESTE -->
+    <header class="border-b border-slate-800 bg-slate-950/50 backdrop-blur p-4">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">ALURA</span>
+                <h1 class="text-lg font-semibold tracking-tight">Desafio do Modal</h1>
+            </div>
+            <span class="text-xs text-slate-400">Ambiente de Teste Interativo</span>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL DA PÁGINA (Tudo o que deve ficar por trás) -->
+    <main class="max-w-4xl w-full mx-auto p-6 flex-1 flex flex-col justify-center items-center text-center">
+        <div class="bg-slate-950/30 border border-slate-800 rounded-2xl p-8 max-w-2xl shadow-xl backdrop-blur-sm">
+            <h2 class="text-3xl font-extrabold text-white mb-4">
+                Aprimorar o Comportamento do Modal
+            </h2>
+            <p class="text-slate-400 mb-6 leading-relaxed">
+                Este é o conteúdo principal do teu website. Quando clicares no botão abaixo, um fundo escuro (overlay) irá surgir para focar a atenção do utilizador no modal, mantendo a legibilidade do fundo.
+            </p>
+            
+            <button 
+                id="abrir-modal" 
+                class="bg-blue-600 hover:bg-blue-500 text-white font-medium px-6 py-3 rounded-lg shadow-lg hover:shadow-blue-500/20 transicao-suave transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+                Abrir Modal de Teste
+            </button>
+        </div>
+
+        <!-- Painel de instruções rápidas para o teu projeto real -->
+        <div class="mt-8 text-left max-w-2xl bg-slate-950/20 border border-slate-800/60 rounded-xl p-5">
+            <h3 class="text-sm font-semibold text-blue-400 mb-2">Como aplicar isto no teu projeto real:</h3>
+            <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                <li>Cria uma <code class="text-blue-300 bg-slate-800 px-1 py-0.5 rounded">&lt;div id="fundo-modal"&gt;</code> logo antes do teu modal no HTML.</li>
+                <li>Usa <code class="text-blue-300 bg-slate-800 px-1 py-0.5 rounded">position: fixed</code> e <code class="text-blue-300 bg-slate-800 px-1 py-0.5 rounded">z-index</code> para ordenar as camadas.</li>
+                <li>Garante que o Modal tem um <code class="text-blue-300 bg-slate-800 px-1 py-0.5 rounded">z-index</code> maior do que o do Fundo.</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center p-4 text-xs text-slate-500 border-t border-slate-800/50">
+        Desenvolvido para o desafio Alura • 2026
+    </footer>
+
+    <!-- ELEMENTO DO DESAFIO 1: O fundo escurecido (Overlay) 
+         Inicia escondido (hidden) e com opacidade zero para a transição -->
+    <div 
+        id="fundo-modal" 
+        class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[998] hidden opacity-0 transition-opacity duration-300 ease-out"
+        aria-hidden="true"
+    ></div>
+
+    <!-- ELEMENTO DO DESAFIO 2: O Modal (Fica por cima do fundo)
+         Inicia escondido (hidden) e com escala reduzida para efeito de entrada -->
+    <div 
+        id="modal" 
+        class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl z-[999] hidden opacity-0 scale-95 transition-all duration-300 ease-out text-slate-100"
+        role="dialog"
+        aria-modal="true"
+    >
+        <div class="flex items-start justify-between mb-4">
+            <div class="bg-blue-500/10 p-2.5 rounded-lg text-blue-400">
+                <!-- Ícone decorativo SVG -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <button 
+                id="fechar-modal-topo" 
+                class="text-slate-400 hover:text-white hover:bg-slate-800 p-1 rounded-lg transicao-suave"
+                aria-label="Fechar"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <h3 class="text-xl font-bold text-white mb-2">Desafio Concluído!</h3>
+        <p class="text-sm text-slate-400 mb-6 leading-relaxed">
+            Excelente trabalho! O elemento de fundo (overlay) foi criado, escurece a página inteira e o modal permanece perfeitamente visível e focado no centro da tela.
+        </p>
+
+        <!-- Controlo interativo para testar opacidades na hora -->
+        <div class="bg-slate-950/40 border border-slate-800/80 rounded-lg p-3 mb-6">
+            <label for="opacidade-range" class="block text-xs font-semibold text-slate-400 mb-2">
+                Ajustar Transparência do Fundo (Teste de Legibilidade):
+            </label>
+            <div class="flex items-center gap-3">
+                <input 
+                    type="range" 
+                    id="opacidade-range" 
+                    min="10" 
+                    max="95" 
+                    value="70" 
+                    class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                >
+                <span id="valor-opacidade" class="text-xs font-mono bg-slate-800 px-1.5 py-0.5 rounded text-blue-400">70%</span>
+            </div>
+        </div>
+
+        <div class="flex gap-3">
+            <button 
+                id="fechar-modal" 
+                class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium py-2.5 px-4 rounded-lg border border-slate-700 transicao-suave"
+            >
+                Fechar Modal
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE COMPORTAMENTO -->
+    <script>
+        const botaoAbrir = document.getElementById('abrir-modal');
+        const botaoFechar = document.getElementById('fechar-modal');
+        const botaoFecharTopo = document.getElementById('fechar-modal-topo');
+        const fundoModal = document.getElementById('fundo-modal');
+        const modal = document.getElementById('modal');
+        const opacidadeRange = document.getElementById('opacidade-range');
+        const valorOpacidade = document.getElementById('valor-opacidade');
+
+        // Função para abrir o modal com efeito de fade-in gradual
+        function abrirModal() {
+            // Remove a classe hidden para permitir a animação
+            fundoModal.classList.remove('hidden');
+            modal.classList.remove('hidden');
+
+            // Timeout mínimo para dar tempo do browser processar a remoção do 'hidden'
+            setTimeout(() => {
+                fundoModal.classList.remove('opacity-0');
+                fundoModal.classList.add('opacity-100');
+                
+                modal.classList.remove('opacity-0', 'scale-95');
+                modal.classList.add('opacity-100', 'scale-100');
+            }, 10);
+        }
+
+        // Função para fechar o modal com animação de saída
+        function fecharModal() {
+            fundoModal.classList.add('opacity-0');
+            fundoModal.classList.remove('opacity-100');
+            
+            modal.classList.add('opacity-0', 'scale-95');
+            modal.classList.remove('opacity-100', 'scale-100');
+
+            // Aguarda o fim da animação (300ms) para colocar 'hidden' novamente
+            setTimeout(() => {
+                fundoModal.classList.add('hidden');
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Eventos para abrir e fechar
+        botaoAbrir.addEventListener('click', abrirModal);
+        botaoFechar.addEventListener('click', fecharModal);
+        botaoFecharTopo.addEventListener('click', fecharModal);
+        fundoModal.addEventListener('click', fecharModal); // Fecha ao clicar fora do modal
+
+        // Lógica interativa para o slider de transparência/legibilidade
+        opacidadeRange.addEventListener('input', (e) => {
+            const valor = e.target.value;
+            valorOpacidade.textContent = `${valor}%`;
+            
+            // Altera dinamicamente o fundo usando a cor preta (rgba) de acordo com o slider
+            fundoModal.style.backgroundColor = `rgba(0, 0, 0, ${valor / 100})`;
+        });
+
+        // Evento de teclado para fechar com a tecla ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                fecharModal();
+            }
+        });
+    </script>
+</body>
+</html>
